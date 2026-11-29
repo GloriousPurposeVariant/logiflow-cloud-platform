@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, staging, main]
+  push:
+    branches: ["feat/**", dev, staging, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-checks:
+    name: Repository checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Validate GitHub Actions workflows
+        env:
+          IMAGE: rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+        run: |
+          docker run --rm --network none \
+            --volume "$PWD:/repo:ro" \
+            --workdir /repo \
+            "$IMAGE" -color
+
+      - name: Check Markdown formatting
+        env:
+          IMAGE: ghcr.io/igorshubovych/markdownlint-cli@sha256:a5c590cf2782823187f45dc49c40c0e51c7343133b0a3a49b293767e58f88767
+        run: |
+          docker run --rm --network none \
+            --volume "$PWD:/workdir:ro" \
+            --workdir /workdir \
+            "$IMAGE" --disable MD013 -- "**/*.md"
