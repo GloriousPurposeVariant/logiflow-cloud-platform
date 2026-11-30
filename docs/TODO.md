@@ -11,7 +11,7 @@
 - Inspect actual state before proposing fixes.
 - Verify each batch before progressing.
 - Use small, focused commits and milestone pull requests.
-- Stop after M1 until the user authorizes M2.
+- M2 is authorized; continue in small, verified batches.
 - Passing CI means configured checks passed; it does not guarantee correctness.
 
 ## Confirmed architecture
@@ -47,10 +47,15 @@
 - No direct application or infrastructure commits to environment branches.
 - Preserve focused sub-feature commits during milestone integration.
 - Promote the same immutable application image between environments.
-- Require passing checks before merging where repository plan support permits.
-- Keep this repository private.
-- Branch protection is unavailable for this private repository on the current plan.
-- Manually verify passing CI on the current PR revision before every merge.
+- Keep this learning repository public.
+- Require PRs and passing Repository checks on dev, staging, and main.
+- Accept the required check only from GitHub Actions.
+- Block force pushes and deletion of the three environment branches.
+- Keep the ruleset bypass list empty.
+- Review the latest PR revision and CI results before merging.
+- Automatically delete merged feature branches on GitHub.
+- Delete local feature branches after confirming their merge.
+- Preserve dev, staging, and main permanently.
 - Do not require an independent reviewer unless one is available.
 
 ## M1 — Architecture, Git, and initial CI
@@ -85,15 +90,21 @@ Branch: feat/m1-docs-and-git-setup
 - [x] Verify GitHub Actions runs successfully on the corrected PR.
 - [x] Observe MD047 failures and verify the final-newline correction.
 - [x] Verify branch protection availability and record the plan limitation.
-- [x] Keep the repository private and use manual CI review before merging.
+- [x] Initially use manual CI review while private; superseded by public rules.
 - [x] Merge PR #1 into dev and verify post-merge CI.
 - [x] Merge release PR #2 from dev into staging.
 - [x] Verify staging PR checks and post-merge CI.
 - [x] Merge release PR #3 from staging into main.
 - [x] Verify main release PR checks and post-merge CI.
 - [x] Return to dev and confirm its files match main.
-- [ ] Merge this tracker update into dev.
-- [ ] Stop after M1; begin M2 only when authorized.
+- [x] Merge the tracker closeout through PR #4.
+- [x] Receive authorization to begin M2.
+- [x] Make the repository public and activate environment branch rules.
+- [x] Delete the two merged M1 feature branches locally and remotely.
+- [x] Enable automatic deletion of merged feature branches.
+- [x] Verify failing CI blocks PR #5 from merging.
+- [ ] Verify corrected CI passes and PR #5 can merge.
+- [ ] Verify automatic remote branch deletion after PR #5 merges.
 
 ## M2 — Terraform infrastructure and infrastructure CI
 
