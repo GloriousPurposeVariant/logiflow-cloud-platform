@@ -48,7 +48,9 @@
 - Preserve focused sub-feature commits during milestone integration.
 - Promote the same immutable application image between environments.
 - Require passing checks before merging where repository plan support permits.
-- Verify private-repository branch protection availability.
+- Keep this repository private.
+- Branch protection is unavailable for this private repository on the current plan.
+- Manually verify passing CI on the current PR revision before every merge.
 - Do not require an independent reviewer unless one is available.
 
 ## M1 — Architecture, Git, and initial CI
@@ -70,24 +72,28 @@ Branch: feat/m1-docs-and-git-setup
 - [x] Create and publish dev and staging from the initial main commit.
 - [x] Create and check out the M1 feature branch from dev.
 - [x] Verify GitHub Actions is enabled.
-- [x] Confirm no workflows or branch protections exist yet.
+- [x] Verify the initial repository had no workflows or branch protections.
 
 ### Documentation and CI commits
 
-- [ ] Approve the minimal file plan and updated milestone tracker.
-- [ ] Commit: docs/TODO.md with verified progress and operating rules.
-- [ ] Approve .github/workflows/ci.yml.
-- [ ] Commit: initial workflow validation and Markdown checks.
-- [ ] Validate the workflow locally.
-- [ ] Push the M1 feature branch and open its PR into dev.
-- [ ] Verify GitHub Actions runs successfully on the PR.
-- [ ] Demonstrate a failing check and verify its correction.
-- [ ] Configure required checks and PR protection where supported.
-- [ ] Record any repository-plan limitations.
-- [ ] Merge the verified M1 PR into dev.
-- [ ] Promote the CI foundation through staging and main via release PRs.
-- [ ] Verify CI on each promotion.
-- [ ] Update this tracker with approval and stop after M1.
+- [x] Accept the initial file plan and create the milestone tracker.
+- [x] Commit: docs/TODO.md with progress and operating rules.
+- [x] Accept and create .github/workflows/ci.yml.
+- [x] Commit: initial workflow validation and Markdown checks.
+- [x] Validate the workflow and Markdown locally.
+- [x] Push the M1 feature branch and open PR #1 into dev.
+- [x] Verify GitHub Actions runs successfully on the corrected PR.
+- [x] Observe MD047 failures and verify the final-newline correction.
+- [x] Verify branch protection availability and record the plan limitation.
+- [x] Keep the repository private and use manual CI review before merging.
+- [x] Merge PR #1 into dev and verify post-merge CI.
+- [x] Merge release PR #2 from dev into staging.
+- [x] Verify staging PR checks and post-merge CI.
+- [x] Merge release PR #3 from staging into main.
+- [x] Verify main release PR checks and post-merge CI.
+- [x] Return to dev and confirm its files match main.
+- [ ] Merge this tracker update into dev.
+- [ ] Stop after M1; begin M2 only when authorized.
 
 ## M2 — Terraform infrastructure and infrastructure CI
 
