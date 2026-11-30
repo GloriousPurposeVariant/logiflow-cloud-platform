@@ -38,7 +38,7 @@
 - Reassess M8 memory requirements before implementation.
 - Validate AWS costs for the chosen region; do not guarantee a sub-$1 deployment.
 
-## Git and release strategy
+#### Git and release strategy
 
 - Feature branches: feat/mN-description, created from dev.
 - Integration: feature PR -> dev.
